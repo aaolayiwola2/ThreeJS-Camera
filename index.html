@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Camera Sieve Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Left Side: The Master View showing the structural math -->
+    <div id="master-view">
+        <div class="label">Master View (The Observer)<br><span style="font-size:12px;color:#aaa;">Orbit with mouse. Watch the pyramid.</span></div>
+        <div id="ui-panel">
+            <div class="slider-group">
+                <label><span>Field of View (FOV)</span> <span id="fov-val">50°</span></label>
+                <input type="range" id="fov" min="10" max="120" value="50">
+                <div class="explanation">Controls the width of the pyramid. Notice how wide FOV stretches the right-side output.</div>
+            </div>
+            <div class="slider-group">
+                <label><span>Near Plane</span> <span id="near-val">2.0</span></label>
+                <input type="range" id="near" min="0.1" max="10" step="0.1" value="2.0">
+                <div class="explanation">The tip of the pyramid. Cubes closer than this are annihilated.</div>
+            </div>
+            <div class="slider-group">
+                <label><span>Far Plane</span> <span id="far-val">25</span></label>
+                <input type="range" id="far" min="5" max="50" step="1" value="25">
+                <div class="explanation">The base of the pyramid. Cubes beyond this depth cease to exist.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side: What the Sieve actually outputs -->
+    <div id="camera-view">
+        <div class="label">Camera Output (The Sieve)<br><span style="font-size:12px;color:#aaa;">What is actually rendered.</span></div>
+    </div>
+<script type="importmap" >
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <!-- Imports via unpkg (no bundler required) -->
+     <script type="module" src="index.js"></script>
+</body>
+</html>
